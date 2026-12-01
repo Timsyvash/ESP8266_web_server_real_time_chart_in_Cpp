@@ -9,8 +9,8 @@
 #include <Wire.h>
 #include <RtcDS3231.h>
 
-#define WIFI_SSID "EpsilonNET"
-#define WIFI_PWD "zaq123456"
+#define WIFI_SSID ""
+#define WIFI_PWD ""
 
 #define TRIG_PIN D6
 #define ECHO_PIN D5
