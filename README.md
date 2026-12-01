@@ -41,3 +41,30 @@ ESP8266_web_server_real_time_chart_in_Cpp/
 ├── src/
 │   └── main.cpp            # Прошивка ESP8266: Wi-Fi/AP, NTP/RTC, HC-SR04, WebServer
 └── platformio.ini          # Конфігурація середовища та залежностей PlatformIO
+
+Налаштування та запуск (PlatformIO)
+Вкажіть ваші дані Wi-Fi (WIFI_SSID, WIFI_PWD), часовий пояс (TIME_ZONE) та інтервал замірів (TICKER_PERIOD) у src/main.cpp.
+
+Переконайтеся, що у platformio.ini підключені потрібні бібліотеки (RTC by Makuna, NTPClient) і налаштована файлова система LittleFS (board_build.filesystem = littlefs).
+
+Зберіть і завантажте прошивку на плату:
+
+Bash
+pio run --target upload
+Завантажте вміст папки data/ у файлову систему LittleFS:
+
+Bash
+pio run --target uploadfs
+Відкрийте Serial Monitor (115200 бод), подивіться IP-адресу плати (або підключіться до точки доступу ESP8266-Monitor в офлайн-режимі) та відкрийте адресу в браузері.
+
+HTTP-ендпоінти
+GET / — віддає data/index.html із LittleFS.
+
+GET /currentdist — повертає останній замір у форматі JSON:
+
+JSON
+{"time":"2026-12-01 20:08:00","distance":24.5}
+GET /dailydist — повертає масив накопичених замірів у форматі JSON:
+
+JSON
+[{"time":"2026-12-01 20:08:00","distance":24.5}]
